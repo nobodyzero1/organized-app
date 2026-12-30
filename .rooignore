@@ -1,0 +1,6 @@
+.env
+.env.local
+.firebaserc
+*firebase-adminsdk*.json
+.gcloudignore
+firebase.json
