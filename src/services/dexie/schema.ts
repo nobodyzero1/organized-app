@@ -426,6 +426,7 @@ export const settingSchema: SettingsType = {
     meeting_duties_export: {
       orientation: { value: 'portrait', updatedAt: '' },
       font_size: { value: 10, updatedAt: '' },
+      template: { value: 'cards', updatedAt: '' },
     },
     firstname: { value: '', updatedAt: '' },
     lastname: { value: '', updatedAt: '' },

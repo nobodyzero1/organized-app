@@ -70,6 +70,7 @@ import {
   AssignmentHistoryType,
   DutiesMeetingPartType,
   DutiesSectionType,
+  DutiesTemplateType,
   MidweekMeetingDataType,
   OutgoingSpeakersScheduleType,
   S89DataType,
@@ -190,6 +191,7 @@ export const schedulesDutiesConfig = () => {
 export const schedulesDutiesExportSettingsSave = async (settings: {
   orientation: 'portrait' | 'landscape';
   fontSize: number;
+  template: DutiesTemplateType;
 }) => {
   const updatedAt = new Date().toISOString();
 
@@ -197,6 +199,7 @@ export const schedulesDutiesExportSettingsSave = async (settings: {
     'user_settings.meeting_duties_export': {
       orientation: { value: settings.orientation, updatedAt },
       font_size: { value: settings.fontSize, updatedAt },
+      template: { value: settings.template, updatedAt },
     },
   });
 };

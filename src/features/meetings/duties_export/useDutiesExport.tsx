@@ -4,7 +4,7 @@ import { useAtomValue } from 'jotai';
 import { pdf } from '@react-pdf/renderer';
 import { saveAs } from 'file-saver';
 import { AssignmentCode } from '@definition/assignment';
-import { SchedWeekType } from '@definition/schedules';
+import { DutiesTemplateType, SchedWeekType } from '@definition/schedules';
 import { Week } from '@definition/week_type';
 import { WEEK_TYPE_NO_MEETING } from '@constants/index';
 import { displaySnackNotification } from '@services/states/app';
@@ -41,7 +41,12 @@ import {
   DutiesScheduleCardType,
   DutiesScheduleRowType,
 } from '@views/meetings/duties/index.types';
-import { TemplateMeetingDuties } from '@views/index';
+import {
+  DutiesTableCellType,
+  DutiesTableColumnType,
+  DutiesTableRowType,
+} from '@views/meetings/duties/table/index.types';
+import { TemplateMeetingDuties, TemplateMeetingDutiesTable } from '@views/index';
 import { MICROPHONE_GROUP_GAP } from '@views/meetings/duties/packDuties';
 import { DutiesExportSettings, DutiesExportType } from './index.types';
 
@@ -69,6 +74,7 @@ const STATIC_DUTIES: {
   code: AssignmentCode;
   icon: DutiesCardIconType;
   label: string;
+  tableLabel?: string;
 }[] = [
   {
     code: AssignmentCode.DUTIES_AudioVideo,
@@ -81,6 +87,7 @@ const STATIC_DUTIES: {
     code: AssignmentCode.DUTIES_Microphone,
     icon: 'microphone',
     label: 'tr_dutiesMicrophones',
+    tableLabel: 'tr_dutiesMicrophone',
   },
   { code: AssignmentCode.DUTIES_Stage, icon: 'stage', label: 'tr_dutiesStage' },
   {
@@ -126,6 +133,9 @@ const useDutiesExport = (onClose: DutiesExportType['onClose']) => {
     savedExportSettings.orientation
   );
   const [fontSize, setFontSize] = useState(savedExportSettings.fontSize);
+  const [template, setTemplate] = useState<DutiesTemplateType>(
+    savedExportSettings.template
+  );
 
   const handleSetStartWeek = (value: string) => {
     setStartWeek(value);
@@ -139,13 +149,31 @@ const useDutiesExport = (onClose: DutiesExportType['onClose']) => {
   const handleSetOrientation = async (value: 'portrait' | 'landscape') => {
     setOrientation(value);
 
-    await schedulesDutiesExportSettingsSave({ orientation: value, fontSize });
+    await schedulesDutiesExportSettingsSave({
+      orientation: value,
+      fontSize,
+      template,
+    });
   };
 
   const handleSetFontSize = async (value: number) => {
     setFontSize(value);
 
-    await schedulesDutiesExportSettingsSave({ orientation, fontSize: value });
+    await schedulesDutiesExportSettingsSave({
+      orientation,
+      fontSize: value,
+      template,
+    });
+  };
+
+  const handleSetTemplate = async (value: DutiesTemplateType) => {
+    setTemplate(value);
+
+    await schedulesDutiesExportSettingsSave({
+      orientation,
+      fontSize,
+      template: value,
+    });
   };
 
   const personName = (uid: string) => {
@@ -369,6 +397,234 @@ const useDutiesExport = (onClose: DutiesExportType['onClose']) => {
     return cards;
   };
 
+  const dutyTable = (
+    weeks: SchedWeekType[],
+    config: MeetingDutiesConfigType
+  ): { columns: DutiesTableColumnType[]; rows: DutiesTableRowType[] } => {
+    const slots = meetingSlots(weeks);
+
+    const sectionsBySlot = new Map(
+      slots.map((slot) => [
+        slot.id,
+        schedulesDutiesSections(slot.schedule.weekOf, slot.meeting),
+      ])
+    );
+
+    const fieldsBySlot = new Map(
+      slots.map((slot) => [
+        slot.id,
+        schedulesDutiesFieldList(
+          slot.meeting,
+          config,
+          sectionsBySlot.get(slot.id) ?? []
+        ),
+      ])
+    );
+
+    const allFields = Array.from(fieldsBySlot.values()).flat();
+
+    type TableColumnSpec = {
+      id: string;
+      label: string;
+      resolve: (slot: MeetingSlotType) => DutiesTableCellType | undefined;
+    };
+
+    const columnSpecs: TableColumnSpec[] = [];
+
+    const parseTrailingPosition = (value: string) => {
+      const match = /_(\d+)$/.exec(value);
+      return match ? Number(match[1]) : 1;
+    };
+
+    // Static duties: one column per configured position
+    for (const duty of STATIC_DUTIES) {
+      const matchingFields = allFields.filter(
+        (field) => field.type === duty.code && !field.schedule_id
+      );
+
+      if (matchingFields.length === 0) continue;
+
+      const positions = [
+        ...new Set(
+          matchingFields.map((field) => parseTrailingPosition(field.assignment))
+        ),
+      ].sort((a, b) => a - b);
+
+      const baseLabel = t(duty.tableLabel ?? duty.label);
+
+      for (const pos of positions) {
+        const label =
+          positions.length > 1 ? `${baseLabel} ${pos}` : baseLabel;
+
+        columnSpecs.push({
+          id: `${duty.code}_${pos}`,
+          label,
+          resolve: (slot) => {
+            const field = (fieldsBySlot.get(slot.id) ?? []).find(
+              (item) =>
+                item.type === duty.code &&
+                !item.schedule_id &&
+                parseTrailingPosition(item.assignment) === pos
+            );
+
+            if (!field) return undefined;
+
+            const raw = schedulesDutiesGetFieldValue(
+              slot.schedule,
+              field,
+              dataView
+            );
+
+            if (raw === HOSPITALITY_NOT_NEEDED && pos > 1) return undefined;
+
+            const name = personName(raw);
+            return name.length > 0 ? { name } : undefined;
+          },
+        });
+      }
+    }
+
+    // Microphone sections: group by section name across slots, one column per position
+    if (config.mic_sections.value && !config.schedule_weekly?.value) {
+      const sectionOrder: string[] = [];
+      const sectionMaxAmount = new Map<string, number>();
+
+      for (const slot of slots) {
+        for (const section of sectionsBySlot.get(slot.id) ?? []) {
+          const amount = Math.min(section.amount, 4);
+          if (amount <= 0) continue;
+
+          if (!sectionMaxAmount.has(section.name)) {
+            sectionOrder.push(section.name);
+            sectionMaxAmount.set(section.name, amount);
+          } else {
+            sectionMaxAmount.set(
+              section.name,
+              Math.max(sectionMaxAmount.get(section.name) ?? 0, amount)
+            );
+          }
+        }
+      }
+
+      const micPrefix = t('tr_dutiesMicrophone');
+
+      sectionOrder.forEach((sectionName, sectionIndex) => {
+        const maxAmount = sectionMaxAmount.get(sectionName) ?? 1;
+        const baseLabel = `${micPrefix} – ${sectionName}`;
+
+        for (let pos = 1; pos <= maxAmount; pos++) {
+          const label = maxAmount > 1 ? `${baseLabel} ${pos}` : baseLabel;
+
+          columnSpecs.push({
+            id: `mic-section_${sectionIndex}_${pos}`,
+            label,
+            resolve: (slot) => {
+              const section = (sectionsBySlot.get(slot.id) ?? []).find(
+                (item) => item.name === sectionName
+              );
+
+              if (!section) return undefined;
+
+              const field = (fieldsBySlot.get(slot.id) ?? []).find(
+                (item) =>
+                  item.type === AssignmentCode.DUTIES_Microphone &&
+                  item.schedule_id === `${section.id}_${pos}`
+              );
+
+              if (!field) return undefined;
+
+              const name = personName(
+                schedulesDutiesGetFieldValue(slot.schedule, field, dataView)
+              );
+
+              if (name.length === 0) return undefined;
+
+              const note = schedulesDutiesSectionTitle(
+                section,
+                slot.schedule.weekOf,
+                slot.meeting
+              );
+
+              return {
+                name,
+                note: note !== section.name ? note : undefined,
+              };
+            },
+          });
+        }
+      });
+    }
+
+    // Custom duties: one column per configured position
+    for (const item of (config.custom ?? []).filter(
+      (record) => !record._deleted
+    )) {
+      const matchingFields = allFields.filter((field) =>
+        Boolean(field.schedule_id?.startsWith(`${item.id}_`))
+      );
+
+      if (matchingFields.length === 0) continue;
+
+      const positions = [
+        ...new Set(
+          matchingFields.map((field) =>
+            parseTrailingPosition(field.schedule_id ?? '')
+          )
+        ),
+      ].sort((a, b) => a - b);
+
+      for (const pos of positions) {
+        const label =
+          positions.length > 1 ? `${item.name} ${pos}` : item.name;
+
+        columnSpecs.push({
+          id: `custom_${item.id}_${pos}`,
+          label,
+          resolve: (slot) => {
+            const field = (fieldsBySlot.get(slot.id) ?? []).find(
+              (entry) => entry.schedule_id === `${item.id}_${pos}`
+            );
+
+            if (!field) return undefined;
+
+            const name = personName(
+              schedulesDutiesGetFieldValue(slot.schedule, field, dataView)
+            );
+
+            return name.length > 0 ? { name } : undefined;
+          },
+        });
+      }
+    }
+
+    const columns: DutiesTableColumnType[] = columnSpecs.map(
+      ({ id, label }) => ({
+        id,
+        label,
+      })
+    );
+
+    const rows: DutiesTableRowType[] = slots.map((slot) => {
+      const cells: Record<string, DutiesTableCellType | undefined> = {};
+
+      if (!slot.event) {
+        for (const spec of columnSpecs) {
+          const cell = spec.resolve(slot);
+          if (cell) cells[spec.id] = cell;
+        }
+      }
+
+      return {
+        id: slot.id,
+        date: slot.date,
+        event: slot.event,
+        cells,
+      };
+    });
+
+    return { columns, rows };
+  };
+
   const handleExportSchedules = async (settings: DutiesExportSettings) => {
     if (!canExport || isProcessing) return;
 
@@ -381,21 +637,48 @@ const useDutiesExport = (onClose: DutiesExportType['onClose']) => {
         (schedule) => schedule.weekOf >= startWeek && schedule.weekOf <= endWeek
       );
 
-      const duties = config ? dutyCards(weeks, config) : [];
-      const hasAssignments = duties.some((card) =>
-        card.rows.some((row) => row.persons.length > 0)
-      );
-      if (!hasAssignments) throw new Error('tr_dutiesExportEmpty');
+      let blob: Blob;
 
-      const blob = await pdf(
-        <TemplateMeetingDuties
-          duties={duties}
-          congregation={congregation}
-          lang={sourceLang}
-          orientation={settings.orientation}
-          fontSize={settings.fontSize}
-        />
-      ).toBlob();
+      if (settings.template === 'table') {
+        const table = config
+          ? dutyTable(weeks, config)
+          : { columns: [], rows: [] };
+
+        const hasAssignments = table.rows.some((row) =>
+          Object.values(row.cells).some((cell) => Boolean(cell?.name))
+        );
+
+        if (!hasAssignments || table.columns.length === 0) {
+          throw new Error('tr_dutiesExportEmpty');
+        }
+
+        blob = await pdf(
+          <TemplateMeetingDutiesTable
+            columns={table.columns}
+            rows={table.rows}
+            congregation={congregation}
+            lang={sourceLang}
+            orientation={settings.orientation}
+            fontSize={settings.fontSize}
+          />
+        ).toBlob();
+      } else {
+        const duties = config ? dutyCards(weeks, config) : [];
+        const hasAssignments = duties.some((card) =>
+          card.rows.some((row) => row.persons.length > 0)
+        );
+        if (!hasAssignments) throw new Error('tr_dutiesExportEmpty');
+
+        blob = await pdf(
+          <TemplateMeetingDuties
+            duties={duties}
+            congregation={congregation}
+            lang={sourceLang}
+            orientation={settings.orientation}
+            fontSize={settings.fontSize}
+          />
+        ).toBlob();
+      }
 
       const filename = `MD_${startWeek.replaceAll('/', '')}-${endWeek.replaceAll('/', '')}.pdf`;
 
@@ -421,10 +704,12 @@ const useDutiesExport = (onClose: DutiesExportType['onClose']) => {
     isProcessing,
     orientation,
     fontSize,
+    template,
     handleSetStartWeek,
     handleSetEndWeek,
     handleSetOrientation,
     handleSetFontSize,
+    handleSetTemplate,
     handleExportSchedules,
   };
 };

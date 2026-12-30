@@ -683,6 +683,7 @@ export const meetingDutiesExportSettingsState = atom((get) => {
   return {
     orientation: exportSettings?.orientation.value ?? 'portrait',
     fontSize: exportSettings?.font_size.value ?? 10,
+    template: exportSettings?.template?.value ?? 'cards',
   } as const;
 });
 

@@ -9,6 +9,7 @@ import IconLoading from '@components/icon_loading';
 import Radio from '@components/radio';
 import Typography from '@components/typography';
 import WeekRangeSelector from '@features/meetings/week_range_selector';
+import DutiesTemplateSelector from './DutiesTemplateSelector';
 
 const DutiesExport = ({ open, onClose }: DutiesExportType) => {
   const { t } = useAppTranslation();
@@ -19,14 +20,17 @@ const DutiesExport = ({ open, onClose }: DutiesExportType) => {
     isProcessing,
     orientation,
     fontSize,
+    template,
     handleSetStartWeek,
     handleSetEndWeek,
     handleSetOrientation,
     handleSetFontSize,
+    handleSetTemplate,
     handleExportSchedules,
   } = useDutiesExport(onClose);
 
-  const handleExport = () => handleExportSchedules({ orientation, fontSize });
+  const handleExport = () =>
+    handleExportSchedules({ orientation, fontSize, template });
 
   return (
     <Dialog
@@ -58,6 +62,20 @@ const DutiesExport = ({ open, onClose }: DutiesExportType) => {
           onStartChange={handleSetStartWeek}
           onEndChange={handleSetEndWeek}
         />
+
+        <Stack spacing="12px" sx={{ width: '100%' }}>
+          <Typography
+            className="body-small-semibold"
+            sx={{ color: 'var(--grey-400)' }}
+          >
+            {t('tr_dutiesTemplate')}
+          </Typography>
+          <DutiesTemplateSelector
+            selected={template}
+            orientation={orientation}
+            onChange={handleSetTemplate}
+          />
+        </Stack>
 
         <Stack
           direction={tablet600Down ? 'column' : 'row'}

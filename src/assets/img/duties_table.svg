@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 595 842" width="595" height="842">
+  <rect width="595" height="842" fill="#FFFFFF"/>
+
+  <!-- Page Header -->
+  <rect x="24" y="26" width="16" height="16" rx="3" fill="#6876BE"/>
+  <text x="48" y="39" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#1C1C1C">Meeting duties</text>
+  <rect x="445" y="24" width="126" height="20" rx="3" fill="#D5DFFD"/>
+  <text x="508" y="38" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#3B4CA3">Congregation</text>
+
+  <!-- Table Container -->
+  <g transform="translate(24, 62)">
+    <!-- Table Header -->
+    <path d="M0,6 Q0,0 6,0 L541,0 Q547,0 547,6 L547,30 L0,30 Z" fill="#6876BE"/>
+    <g stroke="#FEFEFE" stroke-opacity="0.3" stroke-width="0.8">
+      <line x1="56" y1="0" x2="56" y2="30"/>
+      <line x1="138" y1="0" x2="138" y2="30"/>
+      <line x1="220" y1="0" x2="220" y2="30"/>
+      <line x1="302" y1="0" x2="302" y2="30"/>
+      <line x1="384" y1="0" x2="384" y2="30"/>
+      <line x1="466" y1="0" x2="466" y2="30"/>
+    </g>
+    <g font-family="Inter, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#FEFEFE">
+      <text x="8" y="19">Date</text>
+      <text x="64" y="19">Audio</text>
+      <text x="146" y="19">Video</text>
+      <text x="228" y="19">Mic 1</text>
+      <text x="310" y="19">Mic 2</text>
+      <text x="392" y="19">Stage</text>
+      <text x="474" y="19">Attendant</text>
+    </g>
+
+    <!-- Table Body -->
+    <rect x="0.5" y="30" width="546" height="672" fill="none" stroke="#A5B3DD" stroke-width="1"/>
+
+    <!-- Alternating Row Backgrounds (14 rows x 48px) -->
+    <rect x="1" y="30" width="545" height="48" fill="#F8F9FF"/>
+    <rect x="1" y="126" width="545" height="48" fill="#F8F9FF"/>
+    <rect x="1" y="222" width="545" height="48" fill="#F8F9FF"/>
+    <rect x="1" y="318" width="545" height="48" fill="#F8F9FF"/>
+    <rect x="1" y="414" width="545" height="48" fill="#F8F9FF"/>
+    <rect x="1" y="510" width="545" height="48" fill="#F8F9FF"/>
+    <rect x="1" y="606" width="545" height="48" fill="#F8F9FF"/>
+
+    <!-- Horizontal Row Dividers -->
+    <g stroke="#D5DFFD" stroke-width="0.8">
+      <line x1="1" y1="78" x2="546" y2="78"/>
+      <line x1="1" y1="126" x2="546" y2="126"/>
+      <line x1="1" y1="174" x2="546" y2="174"/>
+      <line x1="1" y1="222" x2="546" y2="222"/>
+      <line x1="1" y1="270" x2="546" y2="270"/>
+      <line x1="1" y1="318" x2="546" y2="318"/>
+      <line x1="1" y1="366" x2="546" y2="366"/>
+      <line x1="1" y1="414" x2="546" y2="414"/>
+      <line x1="1" y1="462" x2="546" y2="462"/>
+      <line x1="1" y1="510" x2="546" y2="510"/>
+      <line x1="1" y1="558" x2="546" y2="558"/>
+      <line x1="1" y1="606" x2="546" y2="606"/>
+      <line x1="1" y1="654" x2="546" y2="654"/>
+    </g>
+
+    <!-- Vertical Column Dividers (skipping event row 7: y=318..366) -->
+    <g stroke="#D5DFFD" stroke-width="0.8">
+      <line x1="56" y1="30" x2="56" y2="702"/>
+      <line x1="138" y1="30" x2="138" y2="318"/>
+      <line x1="220" y1="30" x2="220" y2="318"/>
+      <line x1="302" y1="30" x2="302" y2="318"/>
+      <line x1="384" y1="30" x2="384" y2="318"/>
+      <line x1="466" y1="30" x2="466" y2="318"/>
+      <line x1="138" y1="366" x2="138" y2="702"/>
+      <line x1="220" y1="366" x2="220" y2="702"/>
+      <line x1="302" y1="366" x2="302" y2="702"/>
+      <line x1="384" y1="366" x2="384" y2="702"/>
+      <line x1="466" y1="366" x2="466" y2="702"/>
+    </g>
+
+    <!-- Row Texts -->
+    <g font-family="Inter, Arial, sans-serif" font-size="9" fill="#222222">
+      <text x="8" y="58" font-weight="500">Jan 2</text>
+      <text x="64" y="58">J. Evans</text><text x="146" y="58">M. Parker</text><text x="228" y="58">E. Bennett</text><text x="310" y="58">E. Fletcher</text><text x="392" y="58">J. Cooper</text><text x="474" y="58">L. Gray</text>
+
+      <text x="8" y="106" font-weight="500">Jan 5</text>
+      <text x="64" y="106">A. Jones</text><text x="146" y="106">A. Hudson</text><text x="228" y="106">B. Fleming</text><text x="310" y="106">C. Perkins</text><text x="392" y="106">M. Pearson</text><text x="474" y="106">E. Reed</text>
+
+      <text x="8" y="154" font-weight="500">Jan 9</text>
+      <text x="64" y="154">E. Bennett</text><text x="146" y="154">J. Davis</text><text x="228" y="154">I. Lawrence</text><text x="310" y="154">J. Ward</text><text x="392" y="154">E. Martinez</text><text x="474" y="154">L. Torres</text>
+
+      <text x="8" y="202" font-weight="500">Jan 12</text>
+      <text x="64" y="202">E. Fletcher</text><text x="146" y="202">L. Kelly</text><text x="228" y="202">M. Parker</text><text x="310" y="202">A. Hudson</text><text x="392" y="202">J. Evans</text><text x="474" y="202">J. Cooper</text>
+
+      <text x="8" y="250" font-weight="500">Jan 16</text>
+      <text x="64" y="250">B. Fleming</text><text x="146" y="250">C. Baker</text><text x="228" y="250">J. Davis</text><text x="310" y="250">L. Kelly</text><text x="392" y="250">A. Jones</text><text x="474" y="250">M. Pearson</text>
+
+      <text x="8" y="298" font-weight="500">Jan 19</text>
+      <text x="64" y="298">C. Perkins</text><text x="146" y="298">L. Gray</text><text x="228" y="298">E. Reed</text><text x="310" y="298">L. Torres</text><text x="392" y="298">E. Bennett</text><text x="474" y="298">E. Martinez</text>
+
+      <!-- Event row -->
+      <text x="8" y="346" font-weight="500" fill="#8391BD">Jan 23</text>
+      <text x="64" y="346" fill="#8391BD">Circuit Assembly</text>
+
+      <text x="8" y="394" font-weight="500">Jan 26</text>
+      <text x="64" y="394">I. Lawrence</text><text x="146" y="394">E. Reed</text><text x="228" y="394">J. Cooper</text><text x="310" y="394">M. Pearson</text><text x="392" y="394">C. Baker</text><text x="474" y="394">J. Evans</text>
+
+      <text x="8" y="442" font-weight="500">Jan 30</text>
+      <text x="64" y="442">J. Ward</text><text x="146" y="442">L. Torres</text><text x="228" y="442">E. Martinez</text><text x="310" y="442">J. Evans</text><text x="392" y="442">L. Kelly</text><text x="474" y="442">A. Jones</text>
+
+      <text x="8" y="490" font-weight="500">Feb 2</text>
+      <text x="64" y="490">J. Evans</text><text x="146" y="490">M. Parker</text><text x="228" y="490">A. Jones</text><text x="310" y="490">E. Bennett</text><text x="392" y="490">J. Cooper</text><text x="474" y="490">L. Gray</text>
+
+      <text x="8" y="538" font-weight="500">Feb 6</text>
+      <text x="64" y="538">A. Jones</text><text x="146" y="538">A. Hudson</text><text x="228" y="538">E. Fletcher</text><text x="310" y="538">B. Fleming</text><text x="392" y="538">M. Pearson</text><text x="474" y="538">E. Reed</text>
+
+      <text x="8" y="586" font-weight="500">Feb 9</text>
+      <text x="64" y="586">E. Bennett</text><text x="146" y="586">J. Davis</text><text x="228" y="586">C. Perkins</text><text x="310" y="586">I. Lawrence</text><text x="392" y="586">E. Martinez</text><text x="474" y="586">L. Torres</text>
+
+      <text x="8" y="634" font-weight="500">Feb 13</text>
+      <text x="64" y="634">E. Fletcher</text><text x="146" y="634">L. Kelly</text><text x="228" y="634">J. Ward</text><text x="310" y="634">M. Parker</text><text x="392" y="634">J. Evans</text><text x="474" y="634">J. Cooper</text>
+
+      <text x="8" y="682" font-weight="500">Feb 16</text>
+      <text x="64" y="682">B. Fleming</text><text x="146" y="682">C. Baker</text><text x="228" y="682">A. Hudson</text><text x="310" y="682">J. Davis</text><text x="392" y="682">A. Jones</text><text x="474" y="682">M. Pearson</text>
+    </g>
+  </g>
+</svg>

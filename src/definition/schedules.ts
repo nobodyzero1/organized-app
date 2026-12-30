@@ -5,6 +5,8 @@ export type S140TemplateType = 'S140_default' | 'S140_app_normal';
 
 export type S89TemplateType = 'S89_1x1' | 'S89_4x1';
 
+export type DutiesTemplateType = 'cards' | 'table';
+
 // name and cong_name are stored when publishing: users without access to the
 // persons and speakers data can only display those
 export type AssignmentCongregation = {

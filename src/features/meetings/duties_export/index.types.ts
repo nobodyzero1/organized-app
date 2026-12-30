@@ -1,3 +1,4 @@
+import { DutiesTemplateType } from '@definition/schedules';
 import { PageType } from '@views/components/page/index.types';
 
 export type DutiesExportType = {
@@ -8,4 +9,5 @@ export type DutiesExportType = {
 export type DutiesExportSettings = {
   orientation: PageType['orientation'];
   fontSize: number;
+  template: DutiesTemplateType;
 };

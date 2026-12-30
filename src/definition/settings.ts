@@ -1,5 +1,8 @@
 import { CustomDutyIconType } from '@definition/duties';
-import { DutiesSectionTemplateType } from '@definition/schedules';
+import {
+  DutiesSectionTemplateType,
+  DutiesTemplateType,
+} from '@definition/schedules';
 import { AppRoleType } from './app';
 import { AssignmentFieldType } from './assignment';
 import { UpcomingEventDisplayType } from './upcoming_events';
@@ -341,6 +344,7 @@ export type SettingsType = {
         updatedAt: string;
       };
       font_size: { value: number; updatedAt: string };
+      template?: { value: DutiesTemplateType; updatedAt: string };
     };
     data_view: { value: string; updatedAt: string };
   };

@@ -1,0 +1,203 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 842 595" width="842" height="595">
+  <rect width="842" height="595" fill="#FFFFFF"/>
+
+  <!-- Page Header -->
+  <rect x="24" y="24" width="16" height="16" rx="3" fill="#6876BE"/>
+  <text x="48" y="37" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#1C1C1C">Meeting duties</text>
+  <rect x="692" y="22" width="126" height="20" rx="3" fill="#D5DFFD"/>
+  <text x="755" y="36" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#3B4CA3">Congregation</text>
+
+  <!-- Row 1: 4 Cards (each 187px wide, 15px gap) -->
+  <!-- Card 1: Audio -->
+  <g transform="translate(24, 58)">
+    <path d="M0,6 Q0,0 6,0 L181,0 Q187,0 187,6 L187,24 L0,24 Z" fill="#6876BE"/>
+    <text x="12" y="16" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#FEFEFE">Audio</text>
+    <rect x="0.5" y="24" width="186" height="176" fill="none" stroke="#A5B3DD" stroke-width="1"/>
+    <rect x="1" y="24" width="185" height="22" fill="#F8F9FF"/>
+    <rect x="1" y="68" width="185" height="22" fill="#F8F9FF"/>
+    <rect x="1" y="112" width="185" height="22" fill="#F8F9FF"/>
+    <rect x="1" y="156" width="185" height="22" fill="#F8F9FF"/>
+    <line x1="56" y1="24" x2="56" y2="200" stroke="#D5DFFD" stroke-width="0.8"/>
+    <g stroke="#D5DFFD" stroke-width="0.8">
+      <line x1="1" y1="46" x2="186" y2="46"/><line x1="1" y1="68" x2="186" y2="68"/>
+      <line x1="1" y1="90" x2="186" y2="90"/><line x1="1" y1="112" x2="186" y2="112"/>
+      <line x1="1" y1="134" x2="186" y2="134"/><line x1="1" y1="156" x2="186" y2="156"/>
+      <line x1="1" y1="178" x2="186" y2="178"/>
+    </g>
+    <g font-family="Inter, Arial, sans-serif" font-size="9" fill="#222222">
+      <text x="8" y="38" font-weight="500">Jan 2</text><text x="64" y="38">J. Evans</text>
+      <text x="8" y="60" font-weight="500">Jan 5</text><text x="64" y="60">A. Jones</text>
+      <text x="8" y="82" font-weight="500">Jan 9</text><text x="64" y="82">E. Bennett</text>
+      <text x="8" y="104" font-weight="500">Jan 12</text><text x="64" y="104">E. Fletcher</text>
+      <text x="8" y="126" font-weight="500">Jan 16</text><text x="64" y="126">B. Fleming</text>
+      <text x="8" y="148" font-weight="500">Jan 19</text><text x="64" y="148">C. Perkins</text>
+      <text x="8" y="170" font-weight="500">Jan 23</text><text x="64" y="170">I. Lawrence</text>
+      <text x="8" y="192" font-weight="500">Jan 26</text><text x="64" y="192">J. Ward</text>
+    </g>
+  </g>
+
+  <!-- Card 2: Video -->
+  <g transform="translate(226, 58)">
+    <path d="M0,6 Q0,0 6,0 L181,0 Q187,0 187,6 L187,24 L0,24 Z" fill="#6876BE"/>
+    <text x="12" y="16" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#FEFEFE">Video</text>
+    <rect x="0.5" y="24" width="186" height="176" fill="none" stroke="#A5B3DD" stroke-width="1"/>
+    <rect x="1" y="24" width="185" height="22" fill="#F8F9FF"/>
+    <rect x="1" y="68" width="185" height="22" fill="#F8F9FF"/>
+    <rect x="1" y="112" width="185" height="22" fill="#F8F9FF"/>
+    <rect x="1" y="156" width="185" height="22" fill="#F8F9FF"/>
+    <line x1="56" y1="24" x2="56" y2="200" stroke="#D5DFFD" stroke-width="0.8"/>
+    <g stroke="#D5DFFD" stroke-width="0.8">
+      <line x1="1" y1="46" x2="186" y2="46"/><line x1="1" y1="68" x2="186" y2="68"/>
+      <line x1="1" y1="90" x2="186" y2="90"/><line x1="1" y1="112" x2="186" y2="112"/>
+      <line x1="1" y1="134" x2="186" y2="134"/><line x1="1" y1="156" x2="186" y2="156"/>
+      <line x1="1" y1="178" x2="186" y2="178"/>
+    </g>
+    <g font-family="Inter, Arial, sans-serif" font-size="9" fill="#222222">
+      <text x="8" y="38" font-weight="500">Jan 2</text><text x="64" y="38">M. Parker</text>
+      <text x="8" y="60" font-weight="500">Jan 5</text><text x="64" y="60">A. Hudson</text>
+      <text x="8" y="82" font-weight="500">Jan 9</text><text x="64" y="82">J. Davis</text>
+      <text x="8" y="104" font-weight="500">Jan 12</text><text x="64" y="104">L. Kelly</text>
+      <text x="8" y="126" font-weight="500">Jan 16</text><text x="64" y="126">C. Baker</text>
+      <text x="8" y="148" font-weight="500">Jan 19</text><text x="64" y="148">L. Gray</text>
+      <text x="8" y="170" font-weight="500">Jan 23</text><text x="64" y="170">E. Reed</text>
+      <text x="8" y="192" font-weight="500">Jan 26</text><text x="64" y="192">L. Torres</text>
+    </g>
+  </g>
+
+  <!-- Card 3: Stage -->
+  <g transform="translate(428, 58)">
+    <path d="M0,6 Q0,0 6,0 L181,0 Q187,0 187,6 L187,24 L0,24 Z" fill="#6876BE"/>
+    <text x="12" y="16" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#FEFEFE">Stage</text>
+    <rect x="0.5" y="24" width="186" height="176" fill="none" stroke="#A5B3DD" stroke-width="1"/>
+    <rect x="1" y="24" width="185" height="22" fill="#F8F9FF"/>
+    <rect x="1" y="68" width="185" height="22" fill="#F8F9FF"/>
+    <rect x="1" y="112" width="185" height="22" fill="#F8F9FF"/>
+    <rect x="1" y="156" width="185" height="22" fill="#F8F9FF"/>
+    <line x1="56" y1="24" x2="56" y2="200" stroke="#D5DFFD" stroke-width="0.8"/>
+    <g stroke="#D5DFFD" stroke-width="0.8">
+      <line x1="1" y1="46" x2="186" y2="46"/><line x1="1" y1="68" x2="186" y2="68"/>
+      <line x1="1" y1="90" x2="186" y2="90"/><line x1="1" y1="112" x2="186" y2="112"/>
+      <line x1="1" y1="134" x2="186" y2="134"/><line x1="1" y1="156" x2="186" y2="156"/>
+      <line x1="1" y1="178" x2="186" y2="178"/>
+    </g>
+    <g font-family="Inter, Arial, sans-serif" font-size="9" fill="#222222">
+      <text x="8" y="38" font-weight="500">Jan 2</text><text x="64" y="38">J. Cooper</text>
+      <text x="8" y="60" font-weight="500">Jan 5</text><text x="64" y="60">M. Pearson</text>
+      <text x="8" y="82" font-weight="500">Jan 9</text><text x="64" y="82">E. Martinez</text>
+      <text x="8" y="104" font-weight="500">Jan 12</text><text x="64" y="104">J. Evans</text>
+      <text x="8" y="126" font-weight="500">Jan 16</text><text x="64" y="126">A. Jones</text>
+      <text x="8" y="148" font-weight="500">Jan 19</text><text x="64" y="148">E. Bennett</text>
+      <text x="8" y="170" font-weight="500">Jan 23</text><text x="64" y="170">C. Baker</text>
+      <text x="8" y="192" font-weight="500">Jan 26</text><text x="64" y="192">L. Kelly</text>
+    </g>
+  </g>
+
+  <!-- Card 4: Entrance attendant -->
+  <g transform="translate(630, 58)">
+    <path d="M0,6 Q0,0 6,0 L182,0 Q188,0 188,6 L188,24 L0,24 Z" fill="#6876BE"/>
+    <text x="12" y="16" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#FEFEFE">Entrance attendant</text>
+    <rect x="0.5" y="24" width="187" height="176" fill="none" stroke="#A5B3DD" stroke-width="1"/>
+    <rect x="1" y="24" width="186" height="22" fill="#F8F9FF"/>
+    <rect x="1" y="68" width="186" height="22" fill="#F8F9FF"/>
+    <rect x="1" y="112" width="186" height="22" fill="#F8F9FF"/>
+    <rect x="1" y="156" width="186" height="22" fill="#F8F9FF"/>
+    <line x1="56" y1="24" x2="56" y2="200" stroke="#D5DFFD" stroke-width="0.8"/>
+    <g stroke="#D5DFFD" stroke-width="0.8">
+      <line x1="1" y1="46" x2="187" y2="46"/><line x1="1" y1="68" x2="187" y2="68"/>
+      <line x1="1" y1="90" x2="187" y2="90"/><line x1="1" y1="112" x2="187" y2="112"/>
+      <line x1="1" y1="134" x2="187" y2="134"/><line x1="1" y1="156" x2="187" y2="156"/>
+      <line x1="1" y1="178" x2="187" y2="178"/>
+    </g>
+    <g font-family="Inter, Arial, sans-serif" font-size="9" fill="#222222">
+      <text x="8" y="38" font-weight="500">Jan 2</text><text x="64" y="38">L. Gray</text>
+      <text x="8" y="60" font-weight="500">Jan 5</text><text x="64" y="60">E. Reed</text>
+      <text x="8" y="82" font-weight="500">Jan 9</text><text x="64" y="82">L. Torres</text>
+      <text x="8" y="104" font-weight="500">Jan 12</text><text x="64" y="104">J. Cooper</text>
+      <text x="8" y="126" font-weight="500">Jan 16</text><text x="64" y="126">M. Pearson</text>
+      <text x="8" y="148" font-weight="500">Jan 19</text><text x="64" y="148">E. Martinez</text>
+      <text x="8" y="170" font-weight="500">Jan 23</text><text x="64" y="170">J. Evans</text>
+      <text x="8" y="192" font-weight="500">Jan 26</text><text x="64" y="192">A. Jones</text>
+    </g>
+  </g>
+
+  <!-- Row 2: Microphones (2-col wide card) + Auditorium attendant + Hospitality -->
+  <g transform="translate(24, 278)">
+    <path d="M0,6 Q0,0 6,0 L383,0 Q389,0 389,6 L389,24 L0,24 Z" fill="#6876BE"/>
+    <text x="12" y="16" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#FEFEFE">Microphones</text>
+    <rect x="0.5" y="24" width="388" height="224" fill="none" stroke="#A5B3DD" stroke-width="1"/>
+    <rect x="1" y="24" width="387" height="56" fill="#F8F9FF"/>
+    <rect x="1" y="136" width="387" height="56" fill="#F8F9FF"/>
+    <line x1="194" y1="24" x2="194" y2="248" stroke="#D5DFFD" stroke-width="0.8"/>
+    <line x1="56" y1="24" x2="56" y2="248" stroke="#D5DFFD" stroke-width="0.8"/>
+    <line x1="250" y1="24" x2="250" y2="248" stroke="#D5DFFD" stroke-width="0.8"/>
+    <line x1="1" y1="80" x2="388" y2="80" stroke="#D5DFFD" stroke-width="0.8"/>
+    <line x1="1" y1="136" x2="388" y2="136" stroke="#D5DFFD" stroke-width="0.8"/>
+    <line x1="1" y1="192" x2="388" y2="192" stroke="#D5DFFD" stroke-width="0.8"/>
+    <g font-family="Inter, Arial, sans-serif" font-size="9" fill="#222222">
+      <text x="8" y="42" font-weight="500">Jan 2</text>
+      <text x="64" y="42">E. Bennett</text><text x="64" y="56">E. Fletcher</text><text x="64" y="70">B. Fleming</text>
+      <text x="202" y="42" font-weight="500">Jan 16</text>
+      <text x="258" y="42">C. Perkins</text><text x="258" y="56">I. Lawrence</text><text x="258" y="70">J. Ward</text>
+
+      <text x="8" y="98" font-weight="500">Jan 5</text>
+      <text x="64" y="98">M. Parker</text><text x="64" y="112">A. Hudson</text><text x="64" y="126">J. Davis</text>
+      <text x="202" y="98" font-weight="500">Jan 19</text>
+      <text x="258" y="98">L. Kelly</text><text x="258" y="112">C. Baker</text><text x="258" y="126">L. Gray</text>
+
+      <text x="8" y="154" font-weight="500">Jan 9</text>
+      <text x="64" y="154">E. Reed</text><text x="64" y="168">L. Torres</text><text x="64" y="182">J. Cooper</text>
+      <text x="202" y="154" font-weight="500">Jan 23</text>
+      <text x="258" y="154">M. Pearson</text><text x="258" y="168">E. Martinez</text><text x="258" y="182">J. Evans</text>
+
+      <text x="8" y="210" font-weight="500">Jan 12</text>
+      <text x="64" y="210">A. Jones</text><text x="64" y="224">E. Bennett</text><text x="64" y="238">M. Parker</text>
+      <text x="202" y="210" font-weight="500">Jan 26</text>
+      <text x="258" y="210">A. Hudson</text><text x="258" y="224">J. Davis</text><text x="258" y="238">L. Kelly</text>
+    </g>
+  </g>
+
+  <g transform="translate(428, 278)">
+    <path d="M0,6 Q0,0 6,0 L181,0 Q187,0 187,6 L187,24 L0,24 Z" fill="#6876BE"/>
+    <text x="12" y="16" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#FEFEFE">Auditorium attendant</text>
+    <rect x="0.5" y="24" width="186" height="176" fill="none" stroke="#A5B3DD" stroke-width="1"/>
+    <rect x="1" y="24" width="185" height="22" fill="#F8F9FF"/>
+    <rect x="1" y="68" width="185" height="22" fill="#F8F9FF"/>
+    <rect x="1" y="112" width="185" height="22" fill="#F8F9FF"/>
+    <rect x="1" y="156" width="185" height="22" fill="#F8F9FF"/>
+    <line x1="56" y1="24" x2="56" y2="200" stroke="#D5DFFD" stroke-width="0.8"/>
+    <g stroke="#D5DFFD" stroke-width="0.8">
+      <line x1="1" y1="46" x2="186" y2="46"/><line x1="1" y1="68" x2="186" y2="68"/>
+      <line x1="1" y1="90" x2="186" y2="90"/><line x1="1" y1="112" x2="186" y2="112"/>
+      <line x1="1" y1="134" x2="186" y2="134"/><line x1="1" y1="156" x2="186" y2="156"/>
+      <line x1="1" y1="178" x2="186" y2="178"/>
+    </g>
+    <g font-family="Inter, Arial, sans-serif" font-size="9" fill="#222222">
+      <text x="8" y="38" font-weight="500">Jan 2</text><text x="64" y="38">C. Perkins</text>
+      <text x="8" y="60" font-weight="500">Jan 5</text><text x="64" y="60">I. Lawrence</text>
+      <text x="8" y="82" font-weight="500">Jan 9</text><text x="64" y="82">J. Ward</text>
+      <text x="8" y="104" font-weight="500">Jan 12</text><text x="64" y="104">M. Parker</text>
+      <text x="8" y="126" font-weight="500">Jan 16</text><text x="64" y="126">A. Hudson</text>
+      <text x="8" y="148" font-weight="500">Jan 19</text><text x="64" y="148">J. Davis</text>
+      <text x="8" y="170" font-weight="500">Jan 23</text><text x="64" y="170">L. Kelly</text>
+      <text x="8" y="192" font-weight="500">Jan 26</text><text x="64" y="192">C. Baker</text>
+    </g>
+  </g>
+
+  <g transform="translate(630, 278)">
+    <path d="M0,6 Q0,0 6,0 L182,0 Q188,0 188,6 L188,24 L0,24 Z" fill="#6876BE"/>
+    <text x="12" y="16" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#FEFEFE">Hospitality</text>
+    <rect x="0.5" y="24" width="187" height="88" fill="none" stroke="#A5B3DD" stroke-width="1"/>
+    <rect x="1" y="24" width="186" height="22" fill="#F8F9FF"/>
+    <rect x="1" y="68" width="186" height="22" fill="#F8F9FF"/>
+    <line x1="56" y1="24" x2="56" y2="112" stroke="#D5DFFD" stroke-width="0.8"/>
+    <line x1="1" y1="46" x2="187" y2="46" stroke="#D5DFFD" stroke-width="0.8"/>
+    <line x1="1" y1="68" x2="187" y2="68" stroke="#D5DFFD" stroke-width="0.8"/>
+    <line x1="1" y1="90" x2="187" y2="90" stroke="#D5DFFD" stroke-width="0.8"/>
+    <g font-family="Inter, Arial, sans-serif" font-size="9" fill="#222222">
+      <text x="8" y="38" font-weight="500">Jan 5</text><text x="64" y="38">B. Fleming</text>
+      <text x="8" y="60" font-weight="500">Jan 12</text><text x="64" y="60">L. Gray</text>
+      <text x="8" y="82" font-weight="500">Jan 19</text><text x="64" y="82">E. Reed</text>
+      <text x="8" y="104" font-weight="500">Jan 26</text><text x="64" y="104">L. Torres</text>
+    </g>
+  </g>
+</svg>
